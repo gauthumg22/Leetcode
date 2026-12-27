@@ -3,21 +3,27 @@ class Solution {
         
         int n =code.length;
         int[] s= new int[n];
+        int sum=0;
         if(k==0) return s;
-        for(int i=0;i<n;i++){
-           int sum=0;
-
-           if(k>0){
-            for(int j=i+1;j<=k+i;j++)
-                sum+=code[j%n];
-            s[i]=sum;           
-            }
-            else {
-                for(int j=i-1;j>=i+k;j--)
-                sum+=code[(j+n)%n];
-            s[i]=sum;
+        if(k>0){
+            for(int i=1;i<=k;i++)
+            sum+=code[i%n];
+            for(int j=0;j<n;j++){
+                s[j]=sum;
+                sum-=code[(j+1)%n];
+                sum+=code[(j+1+k)%n];
             }
         }
+        else{
+           for(int j = -1; j >= k; j--)
+            sum += code[(j + n) % n];
+           for(int i = 0; i < n; i++) {
+           s[i] = sum;
+           sum -= code[(i + k + n) % n];
+           sum += code[i];
+         }
+        }
+       
             return s;
     }
    
